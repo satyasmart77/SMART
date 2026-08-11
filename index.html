@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Yamini ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #061d16, #0b3d2e, #06251c);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.card {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px 25px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0,255,180,0.15);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.small {
+    font-size: 18px;
+    opacity: .8;
+}
+
+h1 {
+    margin-top: 15px;
+    font-size: clamp(45px, 13vw, 80px);
+    color: #8cffd4;
+    text-shadow: 0 0 20px rgba(140,255,212,.6);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #8cffd4; }
+    to { text-shadow: 0 0 35px #00ffae; }
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 22px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.time {
+    min-width: 75px;
+    padding: 15px 10px;
+    border-radius: 15px;
+    background: rgba(0,0,0,.25);
+}
+
+.time strong {
+    display: block;
+    font-size: 28px;
+    color: #8cffd4;
+}
+
+.time span {
+    font-size: 11px;
+    opacity: .7;
+}
+
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 50px;
+    background: #8cffd4;
+    color: #063025;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #8cffd4;
+}
+
+.surprise {
+    display: none;
+    margin-top: 30px;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cake {
+    position: relative;
+    width: 190px;
+    height: 130px;
+    margin: 30px auto;
+}
+
+.layer {
+    position: absolute;
+    width: 190px;
+    height: 55px;
+    left: 0;
+    border-radius: 15px;
+    background: #8cffd4;
+    box-shadow: inset 0 -10px rgba(0,0,0,.1);
+}
+
+.layer:nth-child(1) {
+    bottom: 0;
+}
+
+.layer:nth-child(2) {
+    bottom: 45px;
+    width: 160px;
+    left: 15px;
+}
+
+.layer:nth-child(3) {
+    bottom: 90px;
+    width: 130px;
+    left: 30px;
+}
+
+.candle {
+    position: absolute;
+    width: 8px;
+    height: 35px;
+    background: white;
+    left: 91px;
+    bottom: 120px;
+}
+
+.flame {
+    position: absolute;
+    width: 18px;
+    height: 25px;
+    background: orange;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    left: 86px;
+    bottom: 150px;
+    animation: flame 0.7s infinite alternate;
+}
+
+@keyframes flame {
+    to {
+        transform: rotate(-45deg) scale(1.15);
+    }
+}
+
+.message {
+    margin: 25px auto;
+    max-width: 480px;
+    line-height: 1.8;
+    font-size: 17px;
+    color: #eafff7;
+}
+
+.love {
+    font-size: 35px;
+    margin-top: 20px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(.7);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.5) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin-top: 30px;
+    opacity: .5;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="small">A little surprise for...</div>
+
+        <h1>Yamini ❤️</h1>
+
+        <div class="subtitle">
+            Your special day is coming ✨
+        </div>
+
+        <div class="countdown">
+            <div class="time">
+                <strong id="days">0</strong>
+                <span>DAYS</span>
+            </div>
+
+            <div class="time">
+                <strong id="hours">0</strong>
+                <span>HOURS</span>
+            </div>
+
+            <div class="time">
+                <strong id="minutes">0</strong>
+                <span>MINUTES</span>
+            </div>
+
+            <div class="time">
+                <strong id="seconds">0</strong>
+                <span>SECONDS</span>
+            </div>
+        </div>
+
+        <button onclick="openSurprise()">
+            🎁 Open Your Surprise
+        </button>
+
+        <div class="surprise" id="surprise">
+
+            <div class="cake">
+                <div class="layer"></div>
+                <div class="layer"></div>
+                <div class="layer"></div>
+                <div class="candle"></div>
+                <div class="flame"></div>
+            </div>
+
+            <h2>🎂 Happy Birthday Yamini! 🎂</h2>
+
+            <p class="message">
+                On your special day, I just want to say...
+                <br><br>
+
+                You deserve all the happiness, smiles and beautiful
+                moments in the world. ✨
+                <br><br>
+
+                May this new year of your life be filled with
+                unforgettable memories, success and lots of happiness.
+                ❤️
+                <br><br>
+
+                Keep smiling, Yamini.
+                Your smile makes everything a little more beautiful. 🌸
+            </p>
+
+            <div class="love">
+                💚 ✨ 🎂 ✨ 💚
+            </div>
+
+        </div>
+
+        <footer>
+            Made specially for Yamini • 02 April 2027
+        </footer>
+
+    </div>
+
+</div>
+
+<script>
+
+const birthday = new Date("April 2, 2027 00:00:00").getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const difference = birthday - now;
+
+    if (difference <= 0) {
+
+        document.getElementById("days").innerText = "0";
+        document.getElementById("hours").innerText = "0";
+        document.getElementById("minutes").innerText = "0";
+        document.getElementById("seconds").innerText = "0";
+
+        return;
+    }
+
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+        (difference % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutes = Math.floor(
+        (difference % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const seconds = Math.floor(
+        (difference % (1000 * 60)) /
+        1000
+    );
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+
+function openSurprise() {
+
+    document.getElementById("surprise").style.display = "block";
+
+    for(let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 100);
+    }
+}
+
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["❤️","💚","💖","💕","✨","🌸"];
+
+    heart.innerText =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (3 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+</script>
+
+</body>
+</html>
